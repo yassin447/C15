@@ -1,0 +1,15 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, branch-a, branch-b ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check hotfix present on branch-b
+        run: test -f hotfix.txt && echo "hotfix.txt found ✔"
